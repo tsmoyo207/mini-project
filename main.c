@@ -23,7 +23,6 @@ int main(){
     do{
         
         printf("          "WHT "SELECT DATA STRUCTURE\n"RESET );
-        
         printf(CYAN"            [1]"RESET"Fixed Length Array\n");
         printf(CYAN"            [2]"RESET"Dynamic Linked List\n");
         printf(CYAN"            [3]"RESET"Binary Search Tree\n");
