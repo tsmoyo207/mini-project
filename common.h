@@ -29,7 +29,7 @@
 #define BR_YEL "\x1B[93m"
 #define GREY "\x1B[90m"
 
-#define WHT "\033[1;4;37m"
+#define WHT"\033[1;4;37m"
 
 
 
@@ -45,8 +45,8 @@ typedef struct Tree{
 }Tree;
 
 typedef struct{
-    dictionary dict[MAXlen]; // array of dictionary entries
-    int n; // number of words currently stored in the array
+    dictionary dict[MAXlen];
+    int n; 
 }Array;
 
 typedef struct List{

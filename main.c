@@ -7,6 +7,7 @@
 #include "common.h"
 #include "tree.h"
 #include "linked-list.h" 
+#include <time.h>
 
 int main(){
 
@@ -20,8 +21,16 @@ int main(){
     int k;
     int longest = 0;
 
+    FILE *fp = fopen("output.csv", "w");
+
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    fprintf(fp, "Vector Size,Selection Sort,Insertion Sort,Bubble Sort,Quick Sort,Counting Sort,Radix Sort\n");
+
     do{
-        
         printf("          "WHT "SELECT DATA STRUCTURE\n"RESET );
         printf(CYAN"            [1]"RESET"Fixed Length Array\n");
         printf(CYAN"            [2]"RESET"Dynamic Linked List\n");

@@ -57,6 +57,7 @@ int searchArray(Array *A, char word[]){
 }
 
 // Procedure to add a word to the array or increase its frequency if it already exists
+
 Array *addtoArray(Array *A, char word[]){
     // First, we search for the word in the dictionary
     int index = findIndexArray(A, word);
@@ -82,6 +83,7 @@ Array *addtoArray(Array *A, char word[]){
         A->dict[pos + 1] = A->dict[pos];
         pos--; // move to the previous position
     }
+
     /*
      insert the new entry at the correct position and set its frequency to 1 and then increase the number of dictionary entries
      */
@@ -159,10 +161,6 @@ void mostFrequent(Array *A, int Nbwords){
         count[A->dict[i].freq]++;
     }
 
-    /*
-     calculate the starting index for each frequency
-     we start from the highest frequency and move downwards
-    */
     int start = 0;
     for(int f = fmax; f >= 0; f--){
         // number of words having frequency f
@@ -208,56 +206,3 @@ void destroyArray(Array *A){
     free(A);
 }
 
-// declare the global dictionary array
-//Array A;
-
-/*
-int main(){
-    // initialise the dictionary before using it
-    initialise(&A);
-    //open an input file in reading mode
-    FILE *f = fopen("input.txt", "r");
-
-   // check if the file was opened successfully
-    if(!f){
-        printf("error in openning the file");
-        return 1;
-    }
-
-    char line[MAX]; // buffer used to temporarily store the word being read
-    int length = 0; // tracks the length of the current word being read
-    int ch; // variable to store each character read from the file
-
-    // read the file character by character until the end of the file is reached
-    while((ch = fgetc(f)) != EOF){
-        // If the character is a letter, a space, or an apostrophe,
-        // add it to the temporary buffer
-        if(isalpha((unsigned char)ch) || ch == '\''){
-            // ensure we dont exceed the maximum length of the buffer
-            if(length < MAX - 1){
-                // add the character to the buffer and increment the length
-                line[length] = (char)ch;
-                length++;
-            }
-        // if the character is not accepted, it acts as a sepator, and we process the current word in the buffer
-        }else if(length > 0){
-            line[length] = '\0';// terminate the string in the buffer
-            lowercase(line); // convert the word to lowercase before adding it to the dictionary
-            addword(&A, line); // add the word to the dictionary
-            length = 0; // initialise the buffer length for the next word
-        }
-    }
-    // after the loop, if there is still a word in the buffer, we process it
-    if(length > 0){
-        line[length] = '\0';// terminate the string in the buffer
-        lowercase(line); // convert the word to lowercase before adding it to the dictionary
-        addword(&A, line); // add the word to the dictionary
-    }
-    fclose(f); // close the input file after reading all words
-    displayDictionary(&A); // display the contents of the dictionary along with their frequencies
-    printf("\nMost frequent words:\n"); // display the most frequent words in the dictionary
-    MostFrequent(&A, 10);// diplay 10 most frequent words
-    return 0;
-
-}
-*/
