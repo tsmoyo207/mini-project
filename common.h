@@ -29,7 +29,7 @@
 #define BR_YEL "\x1B[93m"
 #define GREY "\x1B[90m"
 
-#define WHT"\033[1;4;37m"
+#define WHT "\033[1;4;37m"
 
 
 

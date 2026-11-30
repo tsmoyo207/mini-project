@@ -54,7 +54,7 @@ int main(){
                     printf(CYAN"            [1]"RESET"Read file and build dictionary\n");
                     printf(CYAN"            [2]"RESET"Search for a word and display its frequency\n");
                     printf(CYAN"            [3]"RESET"Delete Word\n");
-                    printf(CYAN"            [4]"RESET"Display Tree\n");
+                    printf(CYAN"            [4]"RESET"Display Dictionary\n");
                     printf(CYAN"            [5]"RESET"Display k most frequent words\n");
                     printf(CYAN"            [6]"RESET"Generate Random Text\n");
                     printf(CYAN"            [7]"RESET"Back to Main\n");
@@ -123,7 +123,7 @@ int main(){
                     printf(CYAN"            [1]"RESET"Read file and build dictionary\n");
                     printf(CYAN"            [2]"RESET"Search for a word and display its frequency\n");
                     printf(CYAN"            [3]"RESET"Delete Word\n");
-                    printf(CYAN"            [4]"RESET"Display Tree\n");
+                    printf(CYAN"            [4]"RESET"Display Dictionary\n");
                     printf(CYAN"            [5]"RESET"Display k most frequent words\n");
                     printf(CYAN"            [6]"RESET"Generate Random Text\n");
                     printf(CYAN"            [7]"RESET"Back to Main\n");
@@ -191,7 +191,7 @@ int main(){
                     printf(CYAN"            [1]"RESET"Read file and build dictionary\n");
                     printf(CYAN"            [2]"RESET"Search for a word and display its frequency\n");
                     printf(CYAN"            [3]"RESET"Delete Word\n");
-                    printf(CYAN"            [4]"RESET"Display Tree\n");
+                    printf(CYAN"            [4]"RESET"Display Dictionary\n");
                     printf(CYAN"            [5]"RESET"Display k most frequent words\n");
                     printf(CYAN"            [6]"RESET"Generate Random Text\n");
                     printf(CYAN"            [7]"RESET"Back to Main\n");
