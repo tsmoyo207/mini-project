@@ -59,9 +59,9 @@ List *deletefromList(List *L, char word[]){
 }
 
 
-void displayListDictionary(List *L) {
+void displayListDictionary(List *L, int longest) {
     for (List *p = L; p; p = p->next)
-        printf("%s : %d\n", p->dict.word, p->dict.freq);
+        printf("%*s : %d\n",longest, p->dict.word, p->dict.freq);
 }
 
 void mostFrequentList(List *L, int k) {

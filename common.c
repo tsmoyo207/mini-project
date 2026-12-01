@@ -17,8 +17,8 @@ void lowercase(char word[]){
     }
 }
 
-void splitWordsFromFile(List **L, Array **A, Tree **T,  int indicator, int *longest){
-    FILE*f = fopen("input.txt" , "r");
+void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, int *longest){
+    
     if(!f){
         printf("Failed to open file\n");
         return;
@@ -77,8 +77,7 @@ void splitWordsFromFile(List **L, Array **A, Tree **T,  int indicator, int *long
             }
         }
     }
-    fclose(f);
-    printf(GRN"Process Complete\n"RESET);
+    //printf(GRN"Process Complete\n"RESET);
 }
 
 void pause() {
@@ -88,26 +87,87 @@ void pause() {
     system(CLEAR_SCREEN);
 }
 
-bool generateText(char Filename [], int n, int V){
-    FILE *f = fopen(Filename, "w");
+void generateText(int n, int V){
+    FILE *f = fopen("data.txt", "w");
     
     if(!f){
-        printf("error in opening the file\n");
-        return false;
+        printf(RED"    Error in opening the file\n"RESET);
     }
+
 
     if(n <= 0 || V <= 0 || V > RAND_MAX){
-        printf("n must be positive and V must be between 1 and %d\n", RAND_MAX);
-        fclose(f);
-        return false;
+        printf(RED"n must be positive and V must be between 1 and %d\n"RESET, RAND_MAX);
+    }else{
+        for(int i = 0; i < n; i++){
+            fprintf(f, "word%d\n", rand() % V);
+        }
     }
-    
-
-    for(int i = 0; i < n; i++){
-        fprintf(f, "w%d\n", rand() % V);
-    }
-
     fclose(f);
-    printf("text successfully generated!");
-    return true;
+    //printf("text successfully generated!");
 }
+
+
+void plotGraphOne(void) {
+    system("gnuplot -e \""
+           "set terminal png size 900,600; "
+           "set output 'output1.png'; "
+           "set datafile separator ','; "
+           "set title 'Data Structure Performance Analysis for Dictionary Building'; "
+           "set xlabel 'Number of Words'; "
+           "set ylabel 'Time (seconds)'; "
+           "set grid; "
+           "set key top left; "
+           "plot 'output1.csv' every ::1 using 1:2 with linespoints title 'Dynamic Unsorted List', "
+           "'' every ::1 using 1:3 with linespoints title 'Sorted Fixed Array', "
+           "'' every ::1 using 1:4 with linespoints title 'Binary Search Tree'"
+           "\"");
+}
+
+void plotGraphTwo(void) {
+    system("gnuplot -e \""
+           "set terminal png size 900,600; "
+           "set output 'output2.png'; "
+           "set datafile separator ','; "
+           "set title 'Data Structure Performance Analysis for Dictionary Building'; "
+           "set xlabel 'Number of Distinct Words'; "
+           "set ylabel 'Time (seconds)'; "
+           "set grid; "
+           "set key top left; "
+           "plot 'output2.csv' every ::1 using 1:2 with linespoints title 'Dynamic Unsorted List', "
+           "'' every ::1 using 1:3 with linespoints title 'Sorted Fixed Array', "
+           "'' every ::1 using 1:4 with linespoints title 'Binary Search Tree'"
+           "\"");
+}
+
+void plotGraphThree(void) {
+    system("gnuplot -e \""
+           "set terminal png size 900,600; "
+           "set output 'output3.png'; "
+           "set datafile separator ','; "
+           "set title 'Data Structure Performance Analysis for Word Searching'; "
+           "set xlabel 'Number of Words'; "
+           "set ylabel 'Time (seconds)'; "
+           "set grid; "
+           "set key top left; "
+           "plot 'output3.csv' every ::1 using 1:2 with linespoints title 'Dynamic Unsorted List', "
+           "'' every ::1 using 1:3 with linespoints title 'Sorted Fixed Array', "
+           "'' every ::1 using 1:4 with linespoints title 'Binary Search Tree'"
+           "\"");
+}
+
+void plotGraphFour(void) {
+    system("gnuplot -e \""
+           "set terminal png size 900,600; "
+           "set output 'output4.png'; "
+           "set datafile separator ','; "
+           "set title 'Data Structure Performance Analysis for Word Searching'; "
+           "set xlabel 'Number of Distinct Words'; "
+           "set ylabel 'Time (seconds)'; "
+           "set grid; "
+           "set key top left; "
+           "plot 'output4.csv' every ::1 using 1:2 with linespoints title 'Dynamic Unsorted List', "
+           "'' every ::1 using 1:3 with linespoints title 'Sorted Fixed Array', "
+           "'' every ::1 using 1:4 with linespoints title 'Binary Search Tree'"
+           "\"");
+}
+

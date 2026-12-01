@@ -60,9 +60,12 @@ typedef struct List{
 
 
 void lowercase(char word[]);
-void splitWordsFromFile(List **L, Array **A, Tree **T,  int indicator, int *e);
+void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, int *longest);
 void pause();
-bool generateText(char Filename[], int n, int V);
-
+void generateText(int n, int V);
+void plotGraphOne(void);
+void plotGraphTwo(void);
+void plotGraphThree(void);
+void plotGraphFour(void);
 
 #endif // CONSTANTS_H_INCLUDED
