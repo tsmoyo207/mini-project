@@ -115,10 +115,9 @@ Array *deletefromArray(Array *A, char word[]){
 }
 
 // Procedure to display the contents of the dictionary and their frequencies
-void displayArrayDictionary(Array *A, int longest ){
+void displayArrayDictionary(Array *A){
     for(int i = 0; i < A->n; i++){
-        printf("        %*s : %d\n", 
-            longest,
+        printf("        %-10s : %d\n", 
             A->dict[i].word, 
             A->dict[i].freq
         );

@@ -30,7 +30,7 @@ int main(){
         bool loop2 = true;
         int opt2, opt1, opt3;
         char word[MAXWORD];
-        int longest;
+        
 
         scanf("%d", &opt1);
         printf("\n");
@@ -55,13 +55,13 @@ int main(){
 
                     switch(opt2){
                         case 1:
-                            int longest = 0;
+                            
                             FILE *f = fopen("input.txt", "r");
                             if (f == NULL) {
                                 perror("input.txt");
                                 break;
                             }
-                            splitWordsFromFile(f, &L, &A, &T, 1, &longest);
+                            splitWordsFromFile(f, &L, &A, &T, 1);
                             fclose(f);
                             pause();
                             break;
@@ -69,6 +69,7 @@ int main(){
                             
                             printf("Enter Word to Search for: ");
                             scanf("%s", word);
+                            lowercase(word);
 
                             int freq = searchList(L, word);
 
@@ -93,7 +94,7 @@ int main(){
                             break;
                         
                         case 5:
-                            displayListDictionary(L, longest);
+                            displayListDictionary(L);
                             pause();
                             break;
                         
@@ -112,7 +113,11 @@ int main(){
                             scanf("%d", &v);
                             generateText(n, v);
                             FILE*fp = fopen("data.txt" , "r");
-                            splitWordsFromFile(f, &L, &A, &T, 1, &longest);
+                            if(fp==NULL){
+                                printf(RED"Error Opening File"RESET);
+                            }else{
+                                splitWordsFromFile(fp, &L, &A, &T, 1);
+                            }
                             fclose(fp);
                             printf(GRN"Process Complete"RESET);
                             pause();
@@ -148,9 +153,9 @@ int main(){
 
                     switch(opt2){
                         case 1:
-                            int longest = 0;
+                            
                             FILE*f = fopen("input.txt", "r");
-                            splitWordsFromFile(f, &L, &A, &T, 2, &longest);
+                            splitWordsFromFile(f, &L, &A, &T, 2);
                             fclose(f);
                             pause();
                             break;
@@ -158,6 +163,7 @@ int main(){
                             
                             printf("            Enter Word to Search for: ");
                             scanf("%s", word);
+                            lowercase(word);
 
                             int freq = searchArray(A, word);
 
@@ -182,7 +188,7 @@ int main(){
                             break;
                         
                         case 5:
-                            displayArrayDictionary(A, longest);
+                            displayArrayDictionary(A);
                             pause();
                             break;
                         
@@ -201,7 +207,11 @@ int main(){
                             scanf("%d", &v);
                             generateText(n, v);
                             FILE*fp = fopen("data.txt" , "r");
-                            splitWordsFromFile(f, &L, &A, &T, 2, &longest);
+                            if(fp==NULL){
+                                printf(RED"Error Opening File"RESET);
+                            }else{
+                                splitWordsFromFile(fp, &L, &A, &T, 2);
+                            }
                             fclose(fp);
                             printf(GRN"Process Complete"RESET);
                             pause();
@@ -236,9 +246,9 @@ int main(){
 
                     switch(opt3){
                         case 1:
-                            int longest = 0;
+                        
                             FILE*f = fopen("input.txt", "r");
-                            splitWordsFromFile(f, &L, &A, &T, 3, &longest);
+                            splitWordsFromFile(f, &L, &A, &T, 3);
                             fclose(f);
                             pause();
                             break;
@@ -246,6 +256,7 @@ int main(){
                             
                             printf("        Enter Word to Search for: ");
                             scanf("%s", word);
+                            lowercase(word);
 
                             int freq = searchABR(T, word);
 
@@ -273,7 +284,7 @@ int main(){
 
                         
                         case 5:
-                            displayABRDictionary(T, longest);
+                            displayABRDictionary(T);
                             pause();
 
                             break;
@@ -293,7 +304,11 @@ int main(){
                             scanf("%d", &v);
                             generateText(n, v);
                             FILE*fp = fopen("data.txt" , "r");
-                            splitWordsFromFile(f, &L, &A, &T, 3, &longest);
+                            if(fp==NULL){
+                                printf(RED"Error Opening File"RESET);
+                            }else{
+                                splitWordsFromFile(fp, &L, &A, &T, 3);
+                            }
                             fclose(fp);
                             printf(GRN"Process Complete"RESET);
                             pause();
@@ -315,11 +330,14 @@ int main(){
                 FILE *f1 = fopen("output1.csv", "w");
                 if (f1 == NULL) {
                     printf("Error opening file!\n");
+                    fclose(f1);
                     break;
                 }
                 FILE *f3 = fopen("output3.csv", "w");
                 if (f3 == NULL) {
                     printf("Error opening file!\n");
+                    fclose(f1);
+                    fclose(f3);
                     break;
                 }
 
@@ -327,53 +345,68 @@ int main(){
                 double time1, time2, time3;
 
                 fprintf(f1, "Number of Words, Dynamic Unsorted List, Sorted Fixed Array, Binary Search Tree\n");
+                fprintf(f3, "Number of Words, Dynamic Unsorted List, Sorted Fixed Array, Binary Search Tree\n");
                 printf(GRN"PROGRESS: \n" RESET);
-                for(int n = 5000; n<=100000; n = n + 500){
+                for(int n = 5000; n<=100000; n = n + 5000){
                     generateText(n, 10000);
 
                     FILE*f = fopen("data.txt" , "r");
+                    freeList(L);  
+                    L = NULL;
+                    destroyArray(A); 
+                    A = initialiseArray();
+                    freeABR(T);  
+                    T = NULL;
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 1, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 1);
                     end = clock();
                     time1 = (double)(end - start) / CLOCKS_PER_SEC;
+                    rewind(f);
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 2, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 2);
                     end = clock();
                     time2 = (double)(end - start) / CLOCKS_PER_SEC;
+                    rewind(f);
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 3, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 3);
                     end = clock();
                     time3 = (double)(end - start) / CLOCKS_PER_SEC;
 
                     fprintf(f1, "%d,%f,%f,%f\n", n, time1, time2, time3);
                     fclose(f);
 
-                    char mot[20]  = "word";
-                    char num[10];
-                    sprintf(num, "%d", rand() % 10000);
-                    strcat(word, num);
+                    char word[50];
+                    
+                    sprintf(word, "word%d", rand() % 10000);
 
                     start = clock();
-                    int freq = searchList(L, word);
+                    for(int w = 0; w <= 20; w++){                        
+                        int freq = searchList(L, word);                        
+                    }
                     end = clock();                    
-                    time1 = (double)(end - start) / CLOCKS_PER_SEC;
+                    time1 = (double)(end - start) / CLOCKS_PER_SEC / 20;    
 
                     start = clock();
-                    freq = searchArray(A, word);
+                    for(int w = 0; w <= 2000; w++){                        
+                        int freq = searchArray(A, word);               
+                    }
                     end = clock();
-                    time2 = (double)(end - start) / CLOCKS_PER_SEC;
+                    time2 = (double)(end - start) / CLOCKS_PER_SEC / 2000;
 
                     start = clock();
-                    freq = searchABR(T, word);
+                    for(int w = 0; w <= 2000; w++){
+                        int freq = searchABR(T, word);
+                    }
                     end = clock();
-                    time3 = (double)(end - start) / CLOCKS_PER_SEC;
+                    time3 = (double)(end - start) / CLOCKS_PER_SEC / 2000;
 
                     fprintf(f3, "%d,%f,%f,%f\n", n, time1, time2, time3);
-                    double progress =(double)(n/100000)* 100;
+                    double progress =(double)n / 100000 * 100;
                     printf("\r%.1f Percent Complete", progress);
+                    fflush(stdout);
 
                 }
                 fclose(f1);
@@ -385,46 +418,49 @@ int main(){
                 FILE *f2 = fopen("output2.csv", "w");
                 if (f2 == NULL) {
                     printf("Error opening file!\n");
+                    fclose(f2);
                     break;
+                    
                 }
 
                 FILE *f4 = fopen("output4.csv", "w");
                 if (f4 == NULL) {
                     printf("Error opening file!\n");
+                    fclose(f2);
+                    fclose(f4);
                     break;
                 }
 
 
                 fprintf(f2, "Number of Distinct Word, Dynamic Unsorted List, Sorted Fixed Array, Binary Search Tree\n");
+                fprintf(f4, "Number of Distinct Word, Dynamic Unsorted List, Sorted Fixed Array, Binary Search Tree\n");
                 printf(GRN"\nPROGRESS: \n" RESET);
 
-                for(int V = 1000; V<=100000; V = V + 500){
+                for(int V = 1000; V<=100000; V = V + 5000){
                     generateText(50000, V);
 
                     FILE*f = fopen("data.txt" , "r");
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 1, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 1);
                     end = clock();
                     time1 = (double)(end - start) / CLOCKS_PER_SEC;
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 2, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 2);
                     end = clock();
                     time2 = (double)(end - start) / CLOCKS_PER_SEC;
 
                     start = clock();
-                    splitWordsFromFile(f, &L, &A, &T, 3, &longest);
+                    splitWordsFromFile(f, &L, &A, &T, 3);
                     end = clock();
                     time3 = (double)(end - start) / CLOCKS_PER_SEC;
 
                     fprintf(f2, "%d,%f,%f,%f\n", V, time1, time2, time3);
                     fclose(f);
 
-                    char mot[20]  = "word";
-                    char num[10];
-                    sprintf(num, "%d", rand() % V);
-                    strcat(word, num);
+                    char word[50];
+                    sprintf(word, "word%d", rand() % V);
 
                     start = clock();
                     int freq = searchList(L, word);
@@ -443,8 +479,9 @@ int main(){
 
                     fprintf(f4, "%d,%f,%f,%f\n", V, time1, time2, time3);
 
-                    double progress = (double)(V/100000)*100;
+                    double progress = (double)V / 100000 *100;
                     printf("\r%.1f Percent Complete", progress);
+                    fflush(stdout);
 
                 }
                 fclose(f2);

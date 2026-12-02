@@ -59,9 +59,9 @@ List *deletefromList(List *L, char word[]){
 }
 
 
-void displayListDictionary(List *L, int longest) {
+void displayListDictionary(List *L) {
     for (List *p = L; p; p = p->next)
-        printf("%*s : %d\n",longest, p->dict.word, p->dict.freq);
+        printf("%-10s : %d\n", p->dict.word, p->dict.freq);
 }
 
 void mostFrequentList(List *L, int k) {
@@ -121,12 +121,5 @@ void freeList(List *L) {
 }
 
 
-/* Writes n random words taken from a vocabulary of V words */
-void generate_random_text(const char *filename, int n, int V) {
-    FILE *f = fopen(filename, "w");
-    if (!f) { perror("fopen"); return; } /*If the file couldn't be opened (bad path, no permission) perror states the reason and leaves the function*/
-    for (int i = 0; i < n; i++)
-        fprintf(f, "word%d ", rand() % V);
-    fclose(f);
-}
+
 

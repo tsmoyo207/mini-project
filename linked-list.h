@@ -5,7 +5,7 @@
 List *addtoList(List *L, char word[]);
 int searchList(List *L, char word[]);
 List *deletefromList(List *L, char word[]);
-void displayListDictionary(List *L, int longest);
+void displayListDictionary(List *L);
 void mostFrequentList(List *L, int k);
 void freeList(List *L);
 void generate_random_text(const char *filename, int n, int V);

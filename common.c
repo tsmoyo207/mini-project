@@ -17,7 +17,7 @@ void lowercase(char word[]){
     }
 }
 
-void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, int *longest){
+void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator){
     
     if(!f){
         printf("Failed to open file\n");
@@ -35,7 +35,7 @@ void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, i
             if(line[k] == '-'){
                 line[k] = ' ';
             }
-            if(isalpha((unsigned char)line[k]) || line[k]== ' ' || line[k] == '\''){
+            if(isalnum((unsigned char)line[k]) || line[k]== ' ' || line[k] == '\''){
                 line_clean[l] = line[k];
                 l++;
             }
@@ -58,9 +58,7 @@ void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, i
                 q++;
             }
             word[e] = '\0';
-            if(e > *longest){
-                *longest = e;
-            }
+         
             if (e > 0) {
                 lowercase(word);
                 switch(indicator){
@@ -92,18 +90,17 @@ void generateText(int n, int V){
     
     if(!f){
         printf(RED"    Error in opening the file\n"RESET);
-    }
-
-
-    if(n <= 0 || V <= 0 || V > RAND_MAX){
-        printf(RED"n must be positive and V must be between 1 and %d\n"RESET, RAND_MAX);
     }else{
-        for(int i = 0; i < n; i++){
-            fprintf(f, "word%d\n", rand() % V);
+        if(n <= 0 || V <= 0 || V > RAND_MAX){
+        printf(RED"n must be positive and V must be between 1 and %d\n"RESET, RAND_MAX);
+        }else{
+            for(int i = 0; i < n; i++){
+                fprintf(f, "word%d\n", rand() % V);
+            }
         }
-    }
     fclose(f);
     //printf("text successfully generated!");
+    }
 }
 
 

@@ -1,6 +1,7 @@
 #ifndef COMMON_H_INCLUDED
 #define COMMON_H_INCLUDED
 #include <stdbool.h>
+#include <stdio.h>
 
 
 #ifdef _WIN32
@@ -10,7 +11,7 @@
 #endif
 
 
-#define MAXWORD 200
+#define MAXWORD 50
 #define MAXLINE 1000
 #define MAXlen 100000
 
@@ -60,7 +61,7 @@ typedef struct List{
 
 
 void lowercase(char word[]);
-void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator, int *longest);
+void splitWordsFromFile(FILE*f, List **L, Array **A, Tree **T,  int indicator);
 void pause();
 void generateText(int n, int V);
 void plotGraphOne(void);

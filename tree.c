@@ -47,14 +47,14 @@ Tree *addtoABR(Tree *T, char word[]){
     return  T;
 }
 
-void displayABRDictionary(Tree *t, int longest ){
+void displayABRDictionary(Tree *t ){
     if(t != NULL){
         if(t->left != NULL){
-            displayABRDictionary(t->left, longest);
+            displayABRDictionary(t->left);
         }
-        printf("        %*s  :%d\n",longest, t->dict.word, t->dict.freq);
+        printf("        %-10s  :%d\n", t->dict.word, t->dict.freq);
         if(t->right != NULL){
-            displayABRDictionary(t->right, longest);
+            displayABRDictionary(t->right);
         }
     }
 }
