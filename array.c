@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 #include "array.h"
 #include "common.h"
 
@@ -10,7 +9,9 @@
 
 //Procedure to initialize the array
 Array *initialiseArray(){
+    // allocate the memory needed for the array
     Array *A = malloc(sizeof(Array));
+    // if the allocation failed, we print an error message and return NULL
     if(A == NULL){
         printf("Memory allocation failed\n");
         return NULL;
@@ -47,11 +48,14 @@ int findIndexArray(Array *A, char word[]){
 
 // function to search for a word inside the array and return its frequency
 int searchArray(Array *A, char word[]){
+    // look for the index of the word with the binary search
     int index = findIndexArray(A, word);
+    // if the word is not in the dictionary, we return -1
     if(index == -1){
         return -1;
     }
     else{
+        // otherwise we return the frequency of the word
         return A->dict[index].freq;
     }
 }
@@ -100,6 +104,7 @@ Array *deletefromArray(Array *A, char word[]){
     int index = findIndexArray(A, word);
     // if the word is not found, indicate failure
     if(index == -1){
+        // the word is not in the dictionary, so there is nothing to delete
         printf(RED"Word not found\n"RESET);
         return A; 
     }
@@ -116,6 +121,7 @@ Array *deletefromArray(Array *A, char word[]){
 
 // Procedure to display the contents of the dictionary and their frequencies
 void displayArrayDictionary(Array *A){
+    // go through the array, which is already sorted, so the words are displayed in alphabetical order
     for(int i = 0; i < A->n; i++){
         printf("        %-10s : %d\n", 
             A->dict[i].word, 
@@ -196,6 +202,7 @@ void mostFrequent(Array *A, int Nbwords){
             );
     }
 
+    // free the two helper arrays (not the dictionary)
     free(count);
     free(order);
 }

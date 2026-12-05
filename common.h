@@ -1,6 +1,5 @@
 #ifndef COMMON_H_INCLUDED
 #define COMMON_H_INCLUDED
-#include <stdbool.h>
 #include <stdio.h>
 
 
@@ -68,5 +67,13 @@ void plotGraphOne(void);
 void plotGraphTwo(void);
 void plotGraphThree(void);
 void plotGraphFour(void);
+void plotGraph();
+void plotGraphBestCase(void);
+void plotGraphWorstCase(void);
+void bestCase();
+void worstCase();
+int countNodesABR(Tree *T);
+void fillNodesABR(Tree *T, Tree **tab, int *pos);
+void mostFrequentBST(Tree *T, int k);
 
 #endif // CONSTANTS_H_INCLUDED
